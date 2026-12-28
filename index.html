@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BladeMerge: Kingdom Raid — Erken Kayıt &amp; Kapalı Test</title>
+  <meta name="description" content="BladeMerge: Kingdom Raid Android Kapalı Beta'ya 2 adımda katıl, 14 gün oyna ve kalıcı Kurucu Rozeti + 1.000 Elmas kazan!" />
+  <meta property="og:title" content="BladeMerge: Kingdom Raid — Kapalı Beta &amp; Kurucu Ödülleri" />
+  <meta property="og:description" content="Android Kapalı Beta'ya 2 adımda katıl, 14 gün oyna ve kalıcı Kurucu Rozeti + 1.000 Elmas kazan!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mhmtkara1461.github.io/" />
+  <meta property="og:image" content="https://mhmtkara1461.github.io/assets/feature.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>BladeMerge: Kingdom Raid — Kapalı Beta &amp; Erken Kayıt</title>
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <style>
     :root {
@@ -75,10 +82,117 @@
     }
 
     .prompt-line {
-      margin: 14px 2px 10px;
-      font-size: 0.86rem;
+      margin: 12px 2px 10px;
+      font-size: 0.84rem;
       color: var(--muted);
       text-align: center;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      background: var(--card);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .hero-banner picture,
+    .hero-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* In-App Browser Warning */
+    .inapp-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(120, 53, 15, 0.28) 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.72);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .inapp-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .inapp-body {
+      font-size: 0.8rem;
+      color: #fef3c7;
+      line-height: 1.4;
+    }
+    .inapp-btn {
+      display: none;
+      margin-top: 9px;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+      color: #1c1003;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+    .inapp-fallback {
+      margin-top: 7px;
+      font-size: 0.74rem;
+      color: #fde68a;
+    }
+
+    /* iOS Note inside Tester Card */
+    .ios-note {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      color: #dbeafe;
+      font-size: 0.8rem;
+    }
+
+    /* Step 1 done chip & Step 2 highlight */
+    .step-done-chip {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #dcfce7;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .direct-play-link {
+      display: block;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    .direct-play-link:hover { color: var(--gold); text-decoration: underline; }
+    .step-tip {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.55), 0 6px 18px rgba(217, 119, 6, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 0 7px rgba(253, 224, 71, 0), 0 8px 22px rgba(217, 119, 6, 0.55); transform: scale(1.01); }
+    }
+    .step-btn.primary.ready-pulse {
+      animation: pulseGlow 1.9s ease-in-out infinite;
     }
 
     /* Accordion Cards */
@@ -382,15 +496,100 @@
       <div class="top-info">
         <h1>BladeMerge: Kingdom Raid</h1>
         <div class="badges">
-          <span class="badge badge-play">Yakında Google Play'de</span>
-          <span class="badge badge-live"><span class="pulse-dot"></span><span id="liveCount">Kayıtlı Kurucu: —</span></span>
+          <span class="badge badge-play">Google Play Kapalı Beta</span>
+          <span class="badge badge-live"><span class="pulse-dot"></span><span id="liveCount">Kapalı Beta Açık • Ücretsiz</span></span>
         </div>
       </div>
     </header>
 
-    <p class="prompt-line">Aşağıdan yapmak istediğin işlemi seç:</p>
+    <div class="hero-banner">
+      <picture>
+        <source srcset="assets/feature.jpg" type="image/jpeg" />
+        <img src="assets/feature.png" alt="BladeMerge: Kingdom Raid — Birleştir, Döv, Krallığı Fethet" loading="eager" decoding="async" />
+      </picture>
+    </div>
 
-    <!-- 1. ÜST BÖLÜM: ERKEN KAYIT & HEDİYE KODU -->
+    <div class="inapp-banner" id="inAppBanner" role="alert">
+      <div class="inapp-title">⚠️ Uygulama İçi Tarayıcıdasın (Instagram / Sosyal Medya)</div>
+      <div class="inapp-body">Google hesabın otomatik açık olsun ve tek tıkla katılabil diye bu sayfayı <strong>Chrome'da</strong> aç.</div>
+      <a class="inapp-btn" id="btnOpenChrome" href="#">🌐 Chrome'da Aç</a>
+      <div class="inapp-fallback">Açılmazsa sağ üstteki <strong>⋮</strong> menüsünden <strong>Harici tarayıcıda aç</strong>'a dokun.</div>
+    </div>
+
+    <p class="prompt-line">Aşağıdan 2 adımda oyuna katıl veya erken kayıt ol:</p>
+
+    <!-- 1. ÜST BÖLÜM: KAPALI TEST'E KATIL & İNDİR -->
+    <section class="acc-card" id="accTester">
+      <button type="button" class="acc-head" id="btnAccTester" aria-expanded="false" aria-controls="bodyTester">
+        <div>
+          <div class="acc-title">🧪 Kapalı Test'e Katıl &amp; İndir — 2 Adım</div>
+          <div class="acc-sub">2 adımda katıl • 14 gün oyna • Kalıcı Kurucu Rozeti kazan</div>
+        </div>
+        <span class="acc-pill" id="pillTester">Aç ▾</span>
+      </button>
+
+      <div class="acc-body" id="bodyTester">
+        <div class="ios-note" id="iosNote">
+          Kapalı test şu an yalnızca <strong>Android (Google Play)</strong> içindir. iOS çıkışı için aşağıdaki <strong>Erken Kayıt</strong> formunu doldurup Kurucu Kodunu şimdiden alabilirsin.
+        </div>
+
+        <div class="step-box">
+          <span class="step-tag">1. ADIM</span>
+          <div class="step-title">Google Test Grubuna Katıl</div>
+          <p class="step-desc">Play Store'da kullandığın Gmail hesabıyla <strong>"Gruba katıl"</strong>a dokun, ardından bu sayfaya geri dön.</p>
+          <a class="step-btn" id="btnGoogleGroup" href="https://groups.google.com/g/blademergegametester" target="_blank" rel="noopener noreferrer">👥 Gruba Katıl</a>
+          <div class="step-done-chip" id="step1DoneChip">✓ 1. Adım açıldı — Gruba katıldıysan şimdi 2. Adıma bas!</div>
+        </div>
+
+        <div class="step-box">
+          <span class="step-tag">2. ADIM</span>
+          <div class="step-title">Play Store Testini Onayla &amp; İndir</div>
+          <p class="step-desc">Gruba katıldıktan sonra açılan sayfada <strong>"Become a tester"</strong> butonuna, ardından <strong>"download it on Google Play"</strong> linkine dokunup oyunu indir.</p>
+          <a class="step-btn primary" id="btnPlayStore" href="https://play.google.com/apps/testing/com.blademerge.kingdomraid" target="_blank" rel="noopener noreferrer">📱 Testi Onayla &amp; İndir</a>
+          <a class="direct-play-link" id="btnDirectPlay" href="https://play.google.com/store/apps/details?id=com.blademerge.kingdomraid" target="_blank" rel="noopener noreferrer">Testi zaten onayladıysan doğrudan Play Store'da aç →</a>
+          <div class="step-tip">💡 <strong>'Uygulama kullanılamıyor'</strong> görürsen: Gruba katıldığın Gmail ile Play Store hesabının aynı olduğunu kontrol et ve sayfayı Chrome'da aç.</div>
+        </div>
+
+        <div class="info-warn">
+          <p><strong>14 Gün Hedefi:</strong> Oyunu silmeden düzenli oyna (8+ gün, 15+ birleştirme) → <strong>+1.000 Elmas, 500 Altın, 5x Kasa, Lv5 Efsanevi Silah &amp; Kurucu Rozeti</strong> kazan.</p>
+          <p>⚠️ Kapalı test ilerlemesi tam sürümde sıfırlanabilir; ancak <strong>Kurucu Rozeti ve ödül hakkın</strong> kalıcıdır.</p>
+        </div>
+
+        <details class="sub-acc" id="betaStatus">
+          <summary><span>📊 14 Gün İlerleme &amp; E-posta Eşleştir</span><span>▾</span></summary>
+          <div class="sub-acc-body">
+            <div>
+              <label class="field-label" for="testerCodeInput">Oyun İçi Tester Kodu (Kurucu Görevi)</label>
+              <input id="testerCodeInput" type="text" maxlength="12" placeholder="Örn: BM-A7K9M2" />
+            </div>
+            <div>
+              <label class="field-label" for="linkEmailInput">Erken Erişim E-postası (İsteğe Bağlı)</label>
+              <input id="linkEmailInput" type="email" maxlength="160" placeholder="ornek@gmail.com" />
+            </div>
+            <div class="tracker-actions">
+              <button type="button" class="btn-sec" id="checkStatusBtn">🔍 Sorgula</button>
+              <button type="button" class="btn-sec" id="linkEmailBtn">🔗 Eşleştir</button>
+            </div>
+            <div class="tracker-msg" id="trackerMsg"></div>
+            <div class="tracker-result" id="trackerResult">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong id="trackerBadgeStatus" style="color:var(--gold);font-size:0.84rem;">Durum: —</strong>
+                <span id="trackerDaysLeft" style="font-size:0.78rem;color:#93c5fd;"></span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="trackerBarFill"></div></div>
+              <div class="tracker-stats">
+                <span class="tracker-pill" id="statDays">Takvim: 0/14</span>
+                <span class="tracker-pill" id="statActive">Aktif: 0/8</span>
+                <span class="tracker-pill" id="statMerges">Birleştir: 0/15</span>
+                <span class="tracker-pill" id="statEmailLinked">E-posta: Yok</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 2. ALT BÖLÜM: ERKEN KAYIT & HEDİYE KODU -->
     <section class="acc-card" id="accPrereg">
       <button type="button" class="acc-head" id="btnAccPrereg" aria-expanded="false" aria-controls="bodyPrereg">
         <div>
@@ -462,70 +661,6 @@
       </div>
     </section>
 
-    <!-- 2. ALT BÖLÜM: KAPALI TEST KULLANICISI OL -->
-    <section class="acc-card" id="accTester">
-      <button type="button" class="acc-head" id="btnAccTester" aria-expanded="false" aria-controls="bodyTester">
-        <div>
-          <div class="acc-title">🧪 Kapalı Test Kullanıcısı Ol</div>
-          <div class="acc-sub">2 adımda katıl • 14 gün oyna • Kalıcı Kurucu Rozeti kazan</div>
-        </div>
-        <span class="acc-pill" id="pillTester">Aç ▾</span>
-      </button>
-
-      <div class="acc-body" id="bodyTester">
-        <div class="step-box">
-          <span class="step-tag">1. ADIM</span>
-          <div class="step-title">Google Test Grubuna Katıl</div>
-          <p class="step-desc">Play Store ile <strong>aynı Gmail hesabını</strong> kullanarak test grubuna katıl.</p>
-          <a class="step-btn" id="btnGoogleGroup" href="https://groups.google.com/g/blademergegametester" target="_blank" rel="noopener">👥 Gruba Katıl</a>
-        </div>
-
-        <div class="step-box">
-          <span class="step-tag">2. ADIM</span>
-          <div class="step-title">Play Store Testini Onayla &amp; İndir</div>
-          <p class="step-desc">Gruba katıldıktan sonra açılan sayfada <strong>"Become a tester"</strong> butonuna, ardından <strong>"download it on Google Play"</strong> linkine dokunup oyunu indir.</p>
-          <a class="step-btn primary" id="btnPlayStore" href="https://play.google.com/apps/testing/com.blademerge.kingdomraid" target="_blank" rel="noopener">📱 Testi Onayla &amp; İndir</a>
-        </div>
-
-        <div class="info-warn">
-          <p><strong>14 Gün Hedefi:</strong> Oyunu silmeden düzenli oyna (8+ gün, 15+ birleştirme) → <strong>+1.000 Elmas, 500 Altın, 5x Kasa, Lv5 Efsanevi Silah &amp; Kurucu Rozeti</strong> kazan.</p>
-          <p>⚠️ Kapalı test ilerlemesi tam sürümde sıfırlanabilir; ancak <strong>Kurucu Rozeti ve ödül hakkın</strong> kalıcıdır.</p>
-        </div>
-
-        <details class="sub-acc" id="betaStatus">
-          <summary><span>📊 14 Gün İlerleme &amp; E-posta Eşleştir</span><span>▾</span></summary>
-          <div class="sub-acc-body">
-            <div>
-              <label class="field-label" for="testerCodeInput">Oyun İçi Tester Kodu (Kurucu Görevi)</label>
-              <input id="testerCodeInput" type="text" maxlength="12" placeholder="Örn: BM-A7K9M2" />
-            </div>
-            <div>
-              <label class="field-label" for="linkEmailInput">Erken Erişim E-postası (İsteğe Bağlı)</label>
-              <input id="linkEmailInput" type="email" maxlength="160" placeholder="ornek@gmail.com" />
-            </div>
-            <div class="tracker-actions">
-              <button type="button" class="btn-sec" id="checkStatusBtn">🔍 Sorgula</button>
-              <button type="button" class="btn-sec" id="linkEmailBtn">🔗 Eşleştir</button>
-            </div>
-            <div class="tracker-msg" id="trackerMsg"></div>
-            <div class="tracker-result" id="trackerResult">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                <strong id="trackerBadgeStatus" style="color:var(--gold);font-size:0.84rem;">Durum: —</strong>
-                <span id="trackerDaysLeft" style="font-size:0.78rem;color:#93c5fd;"></span>
-              </div>
-              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="trackerBarFill"></div></div>
-              <div class="tracker-stats">
-                <span class="tracker-pill" id="statDays">Takvim: 0/14</span>
-                <span class="tracker-pill" id="statActive">Aktif: 0/8</span>
-                <span class="tracker-pill" id="statMerges">Birleştir: 0/15</span>
-                <span class="tracker-pill" id="statEmailLinked">E-posta: Yok</span>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
     <footer>
       <div class="footer-links">
         <a href="privacy-policy.html">Gizlilik Politikası</a>
@@ -569,13 +704,38 @@
       btnAccPrereg.addEventListener("click", () => toggleAccordion("prereg"));
       btnAccTester.addEventListener("click", () => toggleAccordion("tester"));
 
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isInAppBrowser = /Instagram|FBAN|FBAV|FB_IAB|TikTok|BytedanceWebview|Snapchat|Line\//i.test(ua);
+
+      if (isInAppBrowser) {
+        const inAppBanner = document.getElementById("inAppBanner");
+        if (inAppBanner) inAppBanner.style.display = "block";
+        if (isAndroid) {
+          const btnOpenChrome = document.getElementById("btnOpenChrome");
+          if (btnOpenChrome) {
+            btnOpenChrome.href = "intent://" + window.location.host + window.location.pathname + window.location.search + "#Intent;scheme=https;package=com.android.chrome;end";
+            btnOpenChrome.style.display = "block";
+          }
+        }
+      }
+
       const initParams = new URLSearchParams(window.location.search);
       const tabParam = (initParams.get("tab") || "").toLowerCase();
       const hashParam = (window.location.hash || "").toLowerCase();
-      if (tabParam === "tester" || hashParam === "#tester" || hashParam === "#closedbeta" || hashParam === "#betastatus") {
-        setAccordionState(accTester, btnAccTester, pillTester, true);
-      } else if (tabParam === "prereg" || hashParam === "#prereg") {
+      if (tabParam === "prereg" || hashParam === "#prereg") {
         setAccordionState(accPrereg, btnAccPrereg, pillPrereg, true);
+      } else if (tabParam === "tester" || hashParam === "#tester" || hashParam === "#closedbeta" || hashParam === "#betastatus") {
+        setAccordionState(accTester, btnAccTester, pillTester, true);
+      } else if (isIOS) {
+        setAccordionState(accPrereg, btnAccPrereg, pillPrereg, true);
+        const iosRadio = document.querySelector('input[name="platform"][value="ios"]');
+        if (iosRadio) iosRadio.checked = true;
+        const iosNote = document.getElementById("iosNote");
+        if (iosNote) iosNote.style.display = "block";
+      } else {
+        setAccordionState(accTester, btnAccTester, pillTester, true);
       }
 
       const liveCountEl = document.getElementById("liveCount");
@@ -590,7 +750,7 @@
       const emailNoticeWarn = document.getElementById("emailNoticeWarn");
 
       function updateCounter(val) {
-        if (typeof val === "number" && !Number.isNaN(val)) {
+        if (typeof val === "number" && !Number.isNaN(val) && val >= 25) {
           liveCountEl.textContent = "Kayıtlı Kurucu: " + val.toLocaleString("tr-TR");
         }
       }
@@ -632,6 +792,7 @@
         submitBtn.disabled = true;
         submitBtn.textContent = "KODUN OLUŞTURULUYOR...";
 
+        trackEvent("click_register_submit");
         try {
           const res = await fetch(API_BASE + "/api/register", {
             method: "POST",
@@ -740,6 +901,7 @@
         }
         checkStatusBtn.disabled = true;
         checkStatusBtn.textContent = "Sorgulanıyor...";
+        trackEvent("click_check_status");
         try {
           const res = await fetch(CLOUDFLARE_API_BASE + "/api/status?code=" + encodeURIComponent(code), { cache: "no-store" });
           const data = await res.json().catch(() => ({}));
@@ -818,8 +980,29 @@
 
       const btnGoogleGroup = document.getElementById("btnGoogleGroup");
       const btnPlayStore = document.getElementById("btnPlayStore");
-      if (btnGoogleGroup) btnGoogleGroup.addEventListener("click", () => trackEvent("click_google_group"));
+      const btnDirectPlay = document.getElementById("btnDirectPlay");
+      const step1DoneChip = document.getElementById("step1DoneChip");
+
+      function markStep1Done() {
+        if (step1DoneChip) step1DoneChip.style.display = "block";
+        if (btnPlayStore) btnPlayStore.classList.add("ready-pulse");
+      }
+
+      try {
+        if (localStorage.getItem("bm_step1_clicked") === "1") {
+          markStep1Done();
+        }
+      } catch (_) {}
+
+      if (btnGoogleGroup) {
+        btnGoogleGroup.addEventListener("click", () => {
+          try { localStorage.setItem("bm_step1_clicked", "1"); } catch (_) {}
+          markStep1Done();
+          trackEvent("click_google_group");
+        });
+      }
       if (btnPlayStore) btnPlayStore.addEventListener("click", () => trackEvent("click_play_store"));
+      if (btnDirectPlay) btnDirectPlay.addEventListener("click", () => trackEvent("click_play_store"));
 
       trackEvent("page_view");
       loadStats();
